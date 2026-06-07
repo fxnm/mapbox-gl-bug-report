@@ -3,9 +3,18 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
 
 function App() {
   const [count, setCount] = useState(0)
+
+  new mapboxgl.Map({
+    accessToken: 'YOUR_MAPBOX_ACCESS_TOKEN', // associates the map with your Mapbox account and its permissions
+    container: 'map', // container ID
+    center: [-71.06776, 42.35816], // starting position [lng, lat]. Note that lat must be set between -90 and 90
+    zoom: 9 // starting zoom
+  });
 
   return (
     <>
